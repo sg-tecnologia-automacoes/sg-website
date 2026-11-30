@@ -1,0 +1,65 @@
+<!-- EmailJS template "SG · New project request" (to the company). Paste into the template's HTML editor.
+     Variables come from src/scripts/onboarding.ts. Table layout + inline styles: email clients ignore <style> and modern CSS. -->
+<div style="margin:0;padding:0;background:#eef0f5;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef0f5;padding:32px 12px;font-family:'Manrope','Segoe UI',Helvetica,Arial,sans-serif;color:#15243c;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(21,36,60,0.45);">
+          <!-- header: Midnight with the brand light line -->
+          <tr>
+            <td style="background:#15243c;padding:28px 32px 24px;">
+              <p style="margin:0;font-size:12px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:#00d8ea;">SG Technology &amp; Automation</p>
+              <p style="margin:10px 0 0;font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-0.02em;color:#ffffff;">New project request</p>
+              <p style="margin:8px 0 0;font-size:15px;line-height:1.5;color:rgba(255,255,255,0.75);">{{name}} · {{services}}</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="height:3px;line-height:3px;font-size:0;background:#0064f5;background-image:linear-gradient(90deg,#00d8ea,#0064f5,#851cff);">&nbsp;</td>
+          </tr>
+          <!-- reply action -->
+          <tr>
+            <td style="padding:26px 32px 6px;">
+              <a href="mailto:{{email}}?subject=Re:%20your%20project%20request" style="display:inline-block;background:#0064f5;color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;padding:12px 20px;border-radius:4px;">Reply to {{name}}</a>
+              <p style="margin:12px 0 0;font-size:13px;line-height:1.5;color:#33405a;">Write back in their language: <strong style="color:#15243c;">{{language}}</strong>. Replying to this email also goes straight to them.</p>
+            </td>
+          </tr>
+          <!-- the project -->
+          <tr>
+            <td style="padding:22px 32px 4px;">
+              <p style="margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:#36119f;">The project</p>
+              <div style="font-size:16px;line-height:1.6;color:#15243c;white-space:pre-wrap;background:#f4f5f8;border-radius:6px;padding:16px 18px;">{{description}}</div>
+            </td>
+          </tr>
+          <!-- facts -->
+          <tr>
+            <td style="padding:18px 32px 4px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.5;">
+                <tr><td style="padding:10px 0;border-bottom:1px solid #e4e6ee;width:150px;font-size:12px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#36119f;">Needs</td><td style="padding:10px 0;border-bottom:1px solid #e4e6ee;">{{services}}</td></tr>
+                <tr><td style="padding:10px 0;border-bottom:1px solid #e4e6ee;font-size:12px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#36119f;">Today</td><td style="padding:10px 0;border-bottom:1px solid #e4e6ee;">{{exists}}</td></tr>
+                <tr><td style="padding:10px 0;border-bottom:1px solid #e4e6ee;font-size:12px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#36119f;">Start</td><td style="padding:10px 0;border-bottom:1px solid #e4e6ee;">{{when}}</td></tr>
+              </table>
+            </td>
+          </tr>
+          <!-- contact -->
+          <tr>
+            <td style="padding:18px 32px 6px;">
+              <p style="margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:#36119f;">Contact</p>
+              <p style="margin:0;font-size:16px;line-height:1.6;">
+                <strong>{{name}}</strong><br />
+                <a href="mailto:{{email}}" style="color:#0064f5;">{{email}}</a><br />
+                {{company}}<br />
+                {{whatsapp}}
+              </p>
+            </td>
+          </tr>
+          <!-- footer -->
+          <tr>
+            <td style="padding:22px 32px 28px;">
+              <p style="margin:0;font-size:12px;line-height:1.5;color:#46546b;">Sent from the website’s “Start a project” form · {{page}}</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</div>

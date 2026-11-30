@@ -1,0 +1,3 @@
+- Google Flow: the "2K Aprimorada" download of an image made with a reference image can come back blended with that reference (seen on the seam and sprite sheet, 30 Nov 2026). Open every 2K download before using it; fall back to the 1K original.
+- Flow: leaving the image page before the 2K upscale finishes cancels the download silently. Wait ~15 s per image.
+- Headless Chrome `--window-size` below ~500 px wide renders at 500 and crops: use Playwright device emulation for phone captures.

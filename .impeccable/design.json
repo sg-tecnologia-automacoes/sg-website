@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "title": "Design System: SG Tecnologia e Automações",
+  "extensions": {
+    "colorMeta": {
+      "blue": { "role": "primary", "displayName": "Electric Blue", "canonical": "#0064f5", "tonalRamp": ["oklch(22% 0.09 262)", "oklch(32% 0.14 262)", "oklch(43% 0.19 262)", "oklch(53% 0.23 262)", "oklch(64% 0.18 260)", "oklch(75% 0.12 258)", "oklch(86% 0.06 256)", "oklch(95% 0.02 255)"] },
+      "indigo": { "role": "secondary", "displayName": "Deep Indigo", "canonical": "#36119f", "tonalRamp": ["oklch(18% 0.09 285)", "oklch(28% 0.16 285)", "oklch(36% 0.2 285)", "oklch(48% 0.2 285)", "oklch(60% 0.16 285)", "oklch(72% 0.11 285)", "oklch(84% 0.06 285)", "oklch(95% 0.02 285)"] },
+      "cyan": { "role": "tertiary", "displayName": "Cyan", "canonical": "#00d8ea", "tonalRamp": ["oklch(24% 0.05 205)", "oklch(36% 0.08 205)", "oklch(48% 0.1 205)", "oklch(60% 0.12 205)", "oklch(72% 0.14 205)", "oklch(81% 0.14 205)", "oklch(89% 0.08 205)", "oklch(96% 0.03 205)"] },
+      "violet": { "role": "tertiary", "displayName": "Violet", "canonical": "#851cff", "tonalRamp": ["oklch(22% 0.1 298)", "oklch(32% 0.16 298)", "oklch(43% 0.23 298)", "oklch(54% 0.28 298)", "oklch(64% 0.21 298)", "oklch(75% 0.14 298)", "oklch(86% 0.07 298)", "oklch(95% 0.02 298)"] },
+      "ink": { "role": "neutral", "displayName": "Midnight Ink", "canonical": "#15243c", "tonalRamp": ["oklch(15% 0.035 260)", "oklch(25% 0.05 260)", "oklch(36% 0.045 260)", "oklch(48% 0.04 260)", "oklch(60% 0.03 260)", "oklch(72% 0.02 260)", "oklch(84% 0.012 260)", "oklch(95% 0.005 260)"] },
+      "soft": { "role": "neutral", "displayName": "Soft Slate", "canonical": "#33405a", "tonalRamp": ["oklch(18% 0.03 260)", "oklch(30% 0.035 260)", "oklch(44% 0.04 260)", "oklch(55% 0.035 260)", "oklch(65% 0.03 260)", "oklch(76% 0.02 260)", "oklch(86% 0.012 260)", "oklch(95% 0.005 260)"] },
+      "stone": { "role": "neutral", "displayName": "Stone", "canonical": "#e4e6ee", "tonalRamp": ["oklch(20% 0.012 275)", "oklch(32% 0.014 275)", "oklch(45% 0.015 275)", "oklch(58% 0.015 275)", "oklch(70% 0.014 275)", "oklch(82% 0.013 275)", "oklch(92% 0.012 275)", "oklch(97% 0.005 275)"] },
+      "ground": { "role": "neutral", "displayName": "Ground (pale porcelain)", "canonical": "#f4f5f8", "tonalRamp": ["oklch(20% 0.006 270)", "oklch(32% 0.007 270)", "oklch(45% 0.007 270)", "oklch(58% 0.007 270)", "oklch(70% 0.006 270)", "oklch(82% 0.006 270)", "oklch(92% 0.005 270)", "oklch(97% 0.004 270)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The company title in the hero only, uppercase, wide-tracked, letters rising on load." },
+      "headline": { "displayName": "Headline", "purpose": "One per scene: the service name in plain words." },
+      "headline-finale": { "displayName": "Headline (finale)", "purpose": "The contact scene headline, one step larger." },
+      "title": { "displayName": "Title", "purpose": "Short claim heading each paragraph block." },
+      "body": { "displayName": "Body", "purpose": "Explanatory copy in Soft Slate, max 52ch." },
+      "label-services": { "displayName": "Services line", "purpose": "The four services under the hero title, uppercase, Deep Indigo." },
+      "label-nav": { "displayName": "Nav label", "purpose": "Navigation links and nav CTA." },
+      "label-button": { "displayName": "Button label", "purpose": "Button text." }
+    },
+    "shadows": [
+      { "name": "primary-glow", "value": "0 8px 20px -10px rgba(0, 100, 245, 0.7), 0 1px 2px rgba(21, 36, 60, 0.2)", "purpose": "Primary button at rest." },
+      { "name": "primary-glow-hover", "value": "0 12px 24px -12px rgba(54, 17, 159, 0.8), 0 1px 2px rgba(21, 36, 60, 0.2)", "purpose": "Primary button on hover, with a 2px rise." },
+      { "name": "mobile-card", "value": "0 10px 30px -18px rgba(21, 36, 60, 0.5)", "purpose": "Mobile copy cards over the art." },
+      { "name": "nav-hairline", "value": "0 1px 0 rgba(21, 36, 60, 0.08)", "purpose": "Solid nav bar once the hero is left behind." },
+      { "name": "drone-lift", "value": "drop-shadow(0 6px 10px rgba(21, 36, 60, 0.18))", "purpose": "Floating drone sprites (filter)." }
+    ],
+    "motion": [
+      { "name": "ease-house", "value": "cubic-bezier(0.2, 0.8, 0.2, 1)", "purpose": "All reveals, the button lift, the nav entrance." },
+      { "name": "reveal-line", "value": "1000ms, 80ms stagger, translateY(105%) to 0", "purpose": "Copy lines sliding up out of their masks." },
+      { "name": "reveal-title", "value": "1200ms, 250ms delay, 60ms per letter", "purpose": "Hero title letters rising on load." },
+      { "name": "rule-draw", "value": "1100ms, 160ms delay, scaleX(0) to 1", "purpose": "The gradient rule drawing in." },
+      { "name": "ctas-in", "value": "900ms, 300ms delay, 14px rise with fade", "purpose": "Action rows entering." },
+      { "name": "hero-settle", "value": "2600ms, scale(1.07) to 1", "purpose": "Hero painting settling on load." },
+      { "name": "glow-breathe", "value": "3.1s to 4.6s ease-in-out infinite, scale 1 to 1.08", "purpose": "Radial glows in the paintings." },
+      { "name": "scroll-momentum", "value": "exponential smoothing, rate 7.5/s", "purpose": "Eased page scroll; off under reduced motion." },
+      { "name": "hero-parallax", "value": "art 0.32, copy 0.55 of scroll", "purpose": "Hero depth on scroll." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "767px" },
+      { "name": "nav-compact", "value": "1100px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action, Start a project.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Start a project</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 3px; background: #0064f5; color: #fff; text-decoration: none; font-family: 'Manrope Variable', 'Manrope', system-ui, sans-serif; font-weight: 700; font-size: 13.5px; letter-spacing: 0.01em; box-shadow: 0 8px 20px -10px rgba(0, 100, 245, 0.7), 0 1px 2px rgba(21, 36, 60, 0.2); transition: background 0.3s, color 0.3s, translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s; } .ds-btn:hover { background: #36119f; translate: 0 -2px; box-shadow: 0 12px 24px -12px rgba(54, 17, 159, 0.8), 0 1px 2px rgba(21, 36, 60, 0.2); } .ds-btn:focus-visible { outline: 2px solid #0064f5; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action beside the primary, on art.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">See what we build</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 3px; background: rgba(255, 255, 255, 0.55); color: #15243c; text-decoration: none; font-family: 'Manrope Variable', 'Manrope', system-ui, sans-serif; font-weight: 700; font-size: 13.5px; letter-spacing: 0.01em; box-shadow: inset 0 0 0 1px rgba(21, 36, 60, 0.5); transition: background 0.3s, color 0.3s, box-shadow 0.3s; } .ds-btn-ghost:hover { background: #15243c; color: #fff; box-shadow: inset 0 0 0 1px #15243c; } .ds-btn-ghost:focus-visible { outline: 2px solid #0064f5; outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-cta",
+      "description": "Fixed three-column nav: links, centred mark, flags and outlined CTA.",
+      "html": "<header class=\"ds-nav\"><nav class=\"ds-nav-links\"><a href=\"#\">Apps</a><a href=\"#\">SaaS</a><a href=\"#\">Automation</a><a href=\"#\">Infrastructure</a></nav><span class=\"ds-nav-mark\">SG</span><div class=\"ds-nav-right\"><a class=\"ds-nav-cta\" href=\"#\">Start a project</a></div></header>",
+      "css": ".ds-nav { height: 64px; padding: 0 24px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; background: rgba(244, 245, 248, 0.9); box-shadow: 0 1px 0 rgba(21, 36, 60, 0.08); font-family: 'Manrope Variable', 'Manrope', system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; color: #15243c; } .ds-nav a { color: #15243c; text-decoration: none; } .ds-nav-links { display: flex; gap: 32px; } .ds-nav-links a { opacity: 0.78; transition: opacity 0.25s; padding: 6px 0; } .ds-nav-links a:hover { opacity: 1; } .ds-nav-mark { font-weight: 800; background: linear-gradient(90deg, #00d8ea, #0064f5, #851cff); -webkit-background-clip: text; background-clip: text; color: transparent; } .ds-nav-right { display: flex; justify-content: flex-end; } .ds-nav-cta { border: 1px solid rgba(21, 36, 60, 0.55); padding: 9px 14px; border-radius: 3px; transition: background 0.3s, color 0.3s, border-color 0.3s; } .ds-nav-cta:hover { background: #15243c; color: #fff; border-color: #15243c; } .ds-nav a:focus-visible { outline: 2px solid #0064f5; outline-offset: 3px; border-radius: 3px; }"
+    },
+    {
+      "name": "Copy Block",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Scene copy on a radial ground-colour plate: headline, gradient rule, title and paragraph, note.",
+      "html": "<div class=\"ds-copy\"><h2>Mobile apps</h2><div class=\"ds-rule\"></div><h3>One codebase, both stores.</h3><p>We ship to Android and iPhone from a single codebase.</p><p class=\"ds-note\">Built in-house: Finora, in closed testing.</p></div>",
+      "css": ".ds-copy { position: relative; max-width: 460px; padding: 32px; font-family: 'Manrope Variable', 'Manrope', system-ui, sans-serif; color: #15243c; } .ds-copy::before { content: ''; position: absolute; inset: -18% -16%; z-index: -1; background: radial-gradient(closest-side, rgba(244, 245, 248, 0.82), rgba(244, 245, 248, 0.5) 60%, transparent); } .ds-copy h2 { margin: 0; font-weight: 700; font-size: 44px; line-height: 1.04; letter-spacing: -0.025em; } .ds-rule { width: 120px; height: 2px; margin: 18px 0; background: linear-gradient(90deg, #00d8ea, #0064f5, #851cff); } .ds-copy h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; letter-spacing: -0.005em; } .ds-copy p { margin: 0 0 10px; font-size: 15px; line-height: 1.55; color: #33405a; font-weight: 500; max-width: 52ch; } .ds-copy .ds-note { margin-top: 16px; font-size: 13px; color: #36119f; font-weight: 600; }"
+    },
+    {
+      "name": "Mobile Copy Card",
+      "kind": "card",
+      "refersTo": "copy-card-mobile",
+      "description": "Below 768px, scene copy becomes a card anchored to the bottom of the painting.",
+      "html": "<div class=\"ds-card\"><h2>SaaS products</h2><div class=\"ds-card-rule\"></div><p>Accounts and sign-in, billing, an admin area and an API your apps can rely on.</p></div>",
+      "css": ".ds-card { max-width: 360px; padding: 18px; border-radius: 6px; background: rgba(244, 245, 248, 0.9); box-shadow: 0 10px 30px -18px rgba(21, 36, 60, 0.5); font-family: 'Manrope Variable', 'Manrope', system-ui, sans-serif; color: #15243c; } .ds-card h2 { margin: 0; font-size: 30px; font-weight: 700; line-height: 1.04; letter-spacing: -0.025em; } .ds-card-rule { width: 120px; height: 2px; margin: 18px 0; background: linear-gradient(90deg, #00d8ea, #0064f5, #851cff); } .ds-card p { margin: 0; font-size: 14px; line-height: 1.55; color: #33405a; font-weight: 500; }"
+    },
+    {
+      "name": "Hero Title",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Wide-tracked uppercase company title with the services line beneath.",
+      "html": "<div class=\"ds-hero\"><h1>SG TECHNOLOGY</h1><p>Apps · SaaS · Automation · Infrastructure</p></div>",
+      "css": ".ds-hero { text-align: center; font-family: 'Manrope Variable', 'Manrope', system-ui, sans-serif; } .ds-hero h1 { margin: 0; padding-left: 0.34em; font-weight: 650; font-size: 56px; line-height: 1; letter-spacing: 0.34em; color: #15243c; white-space: nowrap; } .ds-hero p { margin: 1.1em 0 0; padding-left: 0.42em; font-size: 13px; font-weight: 700; letter-spacing: 0.42em; text-transform: uppercase; color: #36119f; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Daylight Descent",
+    "overview": "The site is one continuous illustrated painting read from top to bottom: the app city at the surface, then mobile apps, SaaS, automation and infrastructure below it, each scene joined to the next by drawn rock strata, with a single luminous data stream falling through every layer into a horizon of London, Zurich and Rio de Janeiro. The illustration carries the world; type and controls sit on it as quiet, precise instruments. The painting is angular and shard-cut, with fine grain and cool rim light, in pale stone, porcelain and Midnight structure lit by cyan and electric-blue glass.\n\nDensity is low and cinematic: each scene is a full-width raster at its native 2752:1536 ratio, and copy occupies one side of it (about a third of the width) on a soft light plate. Everything that moves (the stream, particles, drones, birds, glows) is an overlay placed in percent of its painting, so it stays locked to the art at every size. Motion is the signature, and it always degrades to a complete still page under reduced motion.\n\nThe world is strictly cool daylight. It refuses the agency template (split hero with a phone mock, a row of service cards, a logo strip) and any warm colour.",
+    "keyCharacteristics": [
+      "One painting, many scenes: full-bleed rasters joined by a shared strata band, never boxed sections.",
+      "One light source: the cyan to blue data stream is continuous through every scene and seam.",
+      "Brand palette only: Midnight ink, Cyan, Electric Blue, Violet, Deep Indigo on pale cool stone.",
+      "Manrope throughout: a wide-tracked uppercase title, normal-width copy.",
+      "Small 3px corners on controls; soft, coloured, diffuse shadows only.",
+      "Every overlay is positioned in percent of its illustration."
+    ],
+    "rules": [
+      { "name": "The No Warm Colour Rule", "body": "Nothing warm enters the palette, the overlays or the art; the world is lit by cyan and blue glass in daylight.", "section": "colors" },
+      { "name": "The Light Not Paint Rule", "body": "Cyan and Violet appear as light (glows, streaks, particles, the rule gradient), never as text colour or flat fills.", "section": "colors" },
+      { "name": "The Plate Rule", "body": "Copy never sits directly on painted detail: desktop copy gets a radial ground-colour plate (about 82% to 50% opacity, denser on darker paintings), and mobile copy becomes a 90% ground card.", "section": "colors" },
+      { "name": "The One Wide Line Rule", "body": "Wide uppercase tracking belongs to the hero title and the services line under it; every other heading is set tight and in sentence case.", "section": "typography" },
+      { "name": "The Real Text Rule", "body": "All copy is live text in four locales, never baked into the art; layouts must hold the longest locale (German, French).", "section": "typography" },
+      { "name": "The Light Is Depth Rule", "body": "Layers read as deeper because of glows, mist and the stream, not because of shadows on UI. Radial glows breathe slowly (3.1 to 4.6s) in cyan, violet or white mist.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** place every overlay (glow, stream, particles, drones, copy) in percent of its illustration so it stays locked to the painting.",
+      "**Do** put copy on a ground-colour plate (desktop) or a 90% ground card (mobile); thicken the plate on darker paintings.",
+      "**Do** keep the stream continuous: every new scene and seam carries it through.",
+      "**Do** use Electric Blue for the one primary action and Midnight for outlined secondary actions, both at 3px radius.",
+      "**Do** use the house easing `cubic-bezier(0.2, 0.8, 0.2, 1)` and give every motion a still reduced-motion state.",
+      "**Do** keep all copy as live text that fits the longest of the four locales."
+    ],
+    "donts": [
+      "**Don't** introduce warm colours, or colours outside the brand palette.",
+      "**Don't** set text in Cyan or Violet; they are light.",
+      "**Don't** box the services into a row of cards, a split hero with a phone mock, or a logo strip.",
+      "**Don't** add hard offset shadows or heavy elevation; shadows stay soft and tinted.",
+      "**Don't** add wide-tracked uppercase labels above headings; wide tracking belongs to the hero title and its services line."
+    ]
+  }
+}

@@ -1,0 +1,276 @@
+---
+import Flag from "./Flag.astro";
+import StartProject from "./StartProject.astro";
+import { copy, locales, localePath, CONTACT_EMAIL, type Locale } from '../i18n/copy';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const c = copy[lang];
+
+// Every overlay is placed in % of its illustration, so it stays locked to the painting at any size.
+type Fall = { l: number; t: number; w: number; h: number; speed: number };
+type Glow = { x: number; y: number; w: number; h?: number; kind?: 'cold' | 'violet' | 'mist' };
+type Dust = { kind: 'wisp' | 'pixel' | 'spray' | 'blink' | 'shimmer'; n: number; box: [number, number, number, number] };
+type Drone = { src: string; x: number; y: number; w: number };
+type Scene = {
+  id: string;
+  img: string;
+  falls: Fall[];
+  glows: Glow[];
+  dust?: Dust;
+  drones?: Drone[];
+  birds?: { n: number; y0: number; y1: number };
+  copy?: 'left' | 'right';
+  label: string;
+};
+
+const sceneArt: Scene[] = [
+  {
+    id: 'top',
+    img: 's1-hero',
+    label: c.heroTitle,
+    falls: [
+      { l: 47.2, t: 46, w: 5.6, h: 36, speed: 1 },
+      { l: 46.4, t: 84, w: 7.2, h: 18, speed: 1.15 },
+    ],
+    glows: [
+      { x: 50, y: 39, w: 7, kind: 'cold' },
+      { x: 50, y: 80.5, w: 22, h: 8, kind: 'mist' },
+      { x: 4.5, y: 41, w: 3, kind: 'violet' },
+      { x: 95.6, y: 51.5, w: 3, kind: 'violet' },
+    ],
+    dust: { kind: 'wisp', n: 70, box: [38, 55, 24, 32] },
+    drones: [
+      { src: 'drone1', x: 22, y: 30, w: 4.6 },
+      { src: 'drone3', x: 77, y: 22, w: 4.2 },
+      { src: 'drone2', x: 64, y: 44, w: 3.2 },
+    ],
+    birds: { n: 4, y0: 34, y1: 46 },
+  },
+  {
+    id: 'apps',
+    img: 's2-apps',
+    label: c.sections[0].h2,
+    copy: 'left',
+    falls: [
+      { l: 46.8, t: 18, w: 6.4, h: 64, speed: 0.95 },
+      { l: 46.6, t: 84, w: 6.8, h: 18, speed: 1.1 },
+    ],
+    glows: [
+      { x: 50, y: 81, w: 20, h: 7, kind: 'mist' },
+      { x: 69, y: 62, w: 7, kind: 'violet' },
+      { x: 85.6, y: 57, w: 9, kind: 'cold' },
+    ],
+    dust: { kind: 'pixel', n: 46, box: [40, 15, 58, 70] },
+    drones: [{ src: 'drone4', x: 33, y: 16, w: 3 }],
+  },
+  {
+    id: 'saas',
+    img: 's3-saas',
+    label: c.sections[1].h2,
+    copy: 'right',
+    falls: [
+      { l: 45.6, t: 6, w: 7.2, h: 76, speed: 1.05 },
+      { l: 43.5, t: 82, w: 12, h: 20, speed: 0.8 },
+    ],
+    glows: [
+      { x: 48.5, y: 81, w: 16, h: 6, kind: 'mist' },
+      { x: 25, y: 42, w: 12, kind: 'cold' },
+      { x: 25, y: 74, w: 9, kind: 'violet' },
+    ],
+    dust: { kind: 'spray', n: 70, box: [18, 18, 26, 64] },
+  },
+  {
+    id: 'automation',
+    img: 's4-automation',
+    label: c.sections[2].h2,
+    copy: 'left',
+    falls: [{ l: 45, t: 4, w: 10, h: 44, speed: 1 }],
+    glows: [
+      { x: 50, y: 50, w: 16, h: 9, kind: 'mist' },
+      { x: 95, y: 54, w: 6, kind: 'cold' },
+      { x: 62, y: 70, w: 10, h: 5, kind: 'cold' },
+    ],
+    dust: { kind: 'pixel', n: 40, box: [58, 40, 40, 46] },
+    drones: [{ src: 'drone2', x: 76, y: 22, w: 3.4 }],
+  },
+  {
+    id: 'infrastructure',
+    img: 's5-infra',
+    label: c.sections[3].h2,
+    copy: 'right',
+    falls: [
+      { l: 46.8, t: 12, w: 6.4, h: 70, speed: 0.9 },
+      { l: 46.6, t: 84, w: 6.8, h: 18, speed: 1.05 },
+    ],
+    glows: [
+      { x: 50, y: 81, w: 20, h: 7, kind: 'mist' },
+      { x: 20, y: 72, w: 34, h: 9, kind: 'mist' },
+    ],
+    dust: { kind: 'blink', n: 90, box: [1, 36, 37, 36] },
+  },
+  {
+    id: 'contact',
+    img: 's6-finale',
+    label: c.finale.h2,
+    falls: [],
+    glows: [
+      { x: 29.6, y: 77.4, w: 3.4, kind: 'cold' },
+      { x: 22.4, y: 71.3, w: 2.4, kind: 'cold' },
+      { x: 32.9, y: 68.4, w: 2, kind: 'violet' },
+      { x: 67.8, y: 71.4, w: 2.6, kind: 'cold' },
+      { x: 75.3, y: 71.3, w: 2.8, kind: 'violet' },
+      { x: 62.3, y: 66.8, w: 1.8, kind: 'cold' },
+      { x: 50, y: 92, w: 30, h: 10, kind: 'mist' },
+    ],
+    dust: { kind: 'shimmer', n: 90, box: [36, 70, 28, 30] },
+    drones: [{ src: 'drone1', x: 70, y: 27, w: 3 }],
+    birds: { n: 3, y0: 16, y1: 34 },
+  },
+];
+
+const art = (name: string) => `/art/${name}-2400.webp`;
+const srcset = (name: string) => `/art/${name}-1400.webp 1400w, /art/${name}-2400.webp 2400w`;
+const pct = (n: number) => `${n}%`;
+const sections = c.sections;
+const mail = `mailto:${CONTACT_EMAIL}`;
+---
+
+<a class="skip" href="#apps">{c.skip}</a>
+
+<header class="nav">
+  <nav class="nav-links" aria-label="Main">
+    {sections.map((s) => <a href={`#${s.id}`}>{s.nav}</a>)}
+  </nav>
+  <a class="nav-mark" href="#top" aria-label="SG Tecnologia e Automações">
+    <img src="/brand/sg-mark.png" alt="" width="567" height="438" />
+  </a>
+  <div class="nav-right">
+    <ul class="langs" aria-label={c.langLabel}>
+      {locales.map((l) => (
+        <li>
+          <a href={localePath(l)} hreflang={copy[l].htmlLang} lang={copy[l].htmlLang} aria-current={l === lang ? 'page' : undefined} aria-label={copy[l].langName} title={copy[l].langName}>
+            <Flag code={l} />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="nav-cta" href="#contact" data-start aria-haspopup="dialog">{c.ctaStart}</a>
+  </div>
+</header>
+
+<div id="scroller">
+  <main>
+    {sceneArt.map((s, i) => (
+      <Fragment>
+        {i > 0 && (
+          <div class="seam" aria-hidden="true" data-flip={i % 2 === 0 ? '' : undefined}>
+            <div class="band">
+              <canvas class="fall seam-fall" data-body data-speed="1" style="left:46.6%;top:4%;width:6.8%;height:92%" />
+              <img src="/art/seam.webp" alt="" width="2400" height="977" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        )}
+        <section class:list={['scene', s.id === 'top' && 'hero', s.id === 'contact' && 'finale']} id={s.id} tabindex="-1" aria-label={s.label}>
+          <div class="art">
+            <img class="bg" src={art(s.img)} srcset={srcset(s.img)} sizes="(max-width: 767px) 300vw, 100vw" alt="" width="2752" height="1536" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
+            {s.glows.map((g) => (
+              <div class:list={['glow', g.kind]} style={`left:${pct(g.x)};top:${pct(g.y)};width:${pct(g.w)};${g.h ? `aspect-ratio:${g.w}/${g.h * 0.558}` : ''}`} />
+            ))}
+            {s.falls.map((f) => (
+              <canvas class="fall" data-speed={f.speed} style={`left:${pct(f.l)};top:${pct(f.t)};width:${pct(f.w)};height:${pct(f.h)}`} />
+            ))}
+            {s.dust && <canvas class="dust" data-kind={s.dust.kind} data-n={s.dust.n} data-box={s.dust.box.join(',')} />}
+            {s.drones?.map((d) => (
+              <div class="drone" data-x={d.x} data-y={d.y} style={`left:${pct(d.x)};top:${pct(d.y)};width:${pct(d.w)}`}>
+                <img src={`/art/${d.src}.webp`} alt="" draggable="false" />
+              </div>
+            ))}
+            {s.birds && Array.from({ length: s.birds.n }).map(() => <div class="bird" data-y0={s.birds!.y0} data-y1={s.birds!.y1} />)}
+          </div>
+
+          {s.id === 'top' && (
+            <div class="hero-copy">
+              <h1 aria-label={c.heroTitle}>
+                {[...c.heroTitle].map((ch) => <span class="ch" aria-hidden="true">{ch === ' ' ? ' ' : ch}</span>)}
+              </h1>
+              <p class="sub">{c.heroSub}</p>
+              <p class="lede" data-split>{c.heroLede}</p>
+              <div class="ctas">
+                <a class="btn" href="#contact" data-start aria-haspopup="dialog">{c.ctaStart}</a>
+                <a class="btn ghost" href="#apps">{c.ctaSee}</a>
+              </div>
+            </div>
+          )}
+
+          {s.copy && (() => {
+            const sec = sections.find((x) => x.id === s.id)!;
+            return (
+              <div class:list={['copy', s.copy]}>
+                <h2 data-split>
+                  <span class="acc">{sec.h2.split(' ').slice(0, sec.accent).join(' ')}</span>{' '}
+                  {sec.h2.split(' ').slice(sec.accent).join(' ')}
+                </h2>
+                <div class="rule" />
+                <p class="lead" data-split>{sec.lead}</p>
+                <h3 class="label" data-split>{c.deliverLabel}</h3>
+                <ul class="deliver">
+                  {sec.deliver.map((d) => <li data-split>{d}</li>)}
+                </ul>
+                <h3 data-split>{sec.block.h3}</h3>
+                <p data-split>{sec.block.p}</p>
+                <div class="stack">
+                  <span class="stack-label">{c.stackLabel}</span>
+                  <p data-split>{sec.stack}</p>
+                </div>
+                {sec.note && <p class="note" data-split>{sec.note}</p>}
+              </div>
+            );
+          })()}
+
+          {s.id === 'contact' && (
+            <div class="copy center">
+              <h2 data-split>{c.finale.h2}</h2>
+              <div class="rule" />
+              <p data-split>{c.finale.p}</p>
+              <div class="ctas">
+                <a class="btn" href={mail} data-start aria-haspopup="dialog">{c.ctaStart}</a>
+                <a class="btn ghost" href={mail}>{c.finale.email}: {CONTACT_EMAIL}</a>
+              </div>
+            </div>
+          )}
+
+          {s.id === 'contact' && (
+            <div class="copy steps-wrap">
+              <h3 class="label" data-split>{c.finale.stepsLabel}</h3>
+              <ol class="steps">
+                {c.finale.steps.map((st, i) => (
+                  <li>
+                    <span class="step-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    <h4 data-split>{st.h3}</h4>
+                    <p data-split>{st.p}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
+          {s.id === 'contact' && (
+            <footer class="legal">
+              <span>{c.finale.founders}</span>
+              <span>© {new Date().getFullYear()} {c.finale.legal}</span>
+            </footer>
+          )}
+        </section>
+      </Fragment>
+    ))}
+  </main>
+</div>
+
+<div class="lamp" aria-hidden="true"></div>
+
+<StartProject lang={lang} />
+
+<script>
+  import '../scripts/descent';
+</script>

@@ -1,0 +1,223 @@
+---
+import { copy, CONTACT_EMAIL, type Locale } from '../i18n/copy';
+import { startCopy } from '../i18n/start';
+import { MIN_DESCRIPTION } from '../lib/start-form';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = startCopy[lang];
+const c = copy[lang];
+const fill = (s: string, n: number | string) => s.replace('{n}', String(n));
+const env = {
+  service: import.meta.env.PUBLIC_EMAILJS_SERVICE_ID ?? '',
+  template: import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID ?? '',
+  key: import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY ?? '',
+};
+// strings the script needs at runtime (errors, labels, summary)
+const runtime = {
+  lang: c.htmlLang,
+  email: CONTACT_EMAIL,
+  min: MIN_DESCRIPTION,
+  stepOf: t.stepOf,
+  errors: {
+    services: t.s1.error,
+    description: fill(t.s2.min, MIN_DESCRIPTION),
+    name: t.s3.errName,
+    emailEmpty: t.s3.errEmailEmpty,
+    email: t.s3.errEmail,
+    whatsapp: t.s3.errPhone,
+    consent: t.s4.consentErr,
+  },
+  labels: t.s4.labels,
+  none: t.s4.none,
+  options: {
+    services: Object.fromEntries(t.s1.options.map((o) => [o.v, o.t])),
+    exists: Object.fromEntries(t.s2.exists.map((o) => [o.v, o.t])),
+    when: Object.fromEntries(t.s2.when.map((o) => [o.v, o.t])),
+  },
+  nav: t.nav,
+  done: t.done,
+  mail: t.mail,
+  subject: t.fail.subject,
+  emailjs: env,
+};
+const icon = {
+  close: 'M6 6l12 12M18 6L6 18',
+  back: 'M15 6l-6 6 6 6',
+  next: 'M9 6l6 6-6 6',
+  check: 'M5 12.5l4.2 4.2L19 7',
+};
+---
+
+<dialog class="onb" id="start" aria-labelledby="onb-title" data-lang={lang}>
+  <form class="onb-form" novalidate>
+    <aside class="onb-aside">
+      <img class="onb-mark" src="/brand/sg-mark.png" alt="" width="567" height="438" />
+      <h2 id="onb-title" class="onb-title">{t.title}</h2>
+      <p class="onb-intro">{t.intro}</p>
+      <ol class="onb-steps">
+        {t.steps.map((s, i) => (
+          <li data-for={i + 1}>
+            <span class="onb-dot" aria-hidden="true">
+              <span class="n">{i + 1}</span>
+              <svg viewBox="0 0 24 24"><path d={icon.check} /></svg>
+            </span>
+            <span class="onb-step-name">{s}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="onb-saved" aria-live="polite"><span>{t.nav.saved}</span></p>
+    </aside>
+
+    <div class="onb-main">
+      <header class="onb-top">
+        <p class="onb-count" aria-live="polite">{fill(t.stepOf, 1)}</p>
+        <div class="onb-bar" aria-hidden="true"><i></i></div>
+        <button type="button" class="onb-close" data-close aria-label={t.nav.close}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon.close} /></svg>
+        </button>
+      </header>
+
+      <div class="onb-body">
+        <!-- 1 · services -->
+        <section class="onb-step" data-step="1" aria-labelledby="onb-h1">
+          <h3 id="onb-h1" class="onb-h" tabindex="-1">{t.s1.h}</h3>
+          <p class="onb-help">{t.s1.help}</p>
+          <fieldset class="onb-choices" aria-describedby="err-services">
+            <legend class="sr-only">{t.s1.h}</legend>
+            {t.s1.options.map((o) => (
+              <label class="onb-choice">
+                <input type="checkbox" name="services" value={o.v} />
+                <span class="onb-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={icon.check} /></svg></span>
+                <span class="onb-choice-t">{o.t}</span>
+                <span class="onb-choice-d">{o.d}</span>
+              </label>
+            ))}
+          </fieldset>
+          <p class="onb-err" id="err-services" data-err="services" role="alert"></p>
+        </section>
+
+        <!-- 2 · the project -->
+        <section class="onb-step" data-step="2" aria-labelledby="onb-h2" hidden>
+          <h3 id="onb-h2" class="onb-h" tabindex="-1">{t.s2.h}</h3>
+          <p class="onb-help">{t.s2.help}</p>
+          <ul class="onb-prompts">{t.s2.prompts.map((p) => <li>{p}</li>)}</ul>
+          <label class="onb-field">
+            <span class="onb-label">{t.s2.label}</span>
+            <textarea name="description" rows="6" placeholder={t.s2.placeholder} aria-describedby="err-description desc-count" maxlength="4000"></textarea>
+          </label>
+          <div class="onb-under">
+            <p class="onb-err" id="err-description" data-err="description" role="alert"></p>
+            <p class="onb-countchars" id="desc-count" aria-live="polite"><span>0</span>/{MIN_DESCRIPTION}+</p>
+          </div>
+          <fieldset class="onb-pills">
+            <legend class="onb-label">{t.s2.existsLabel} <em>({t.optional})</em></legend>
+            {t.s2.exists.map((o) => (
+              <label class="onb-pill"><input type="radio" name="exists" value={o.v} /><span>{o.t}</span></label>
+            ))}
+          </fieldset>
+          <fieldset class="onb-pills">
+            <legend class="onb-label">{t.s2.whenLabel} <em>({t.optional})</em></legend>
+            {t.s2.when.map((o) => (
+              <label class="onb-pill"><input type="radio" name="when" value={o.v} /><span>{o.t}</span></label>
+            ))}
+          </fieldset>
+        </section>
+
+        <!-- 3 · contact -->
+        <section class="onb-step" data-step="3" aria-labelledby="onb-h3" hidden>
+          <h3 id="onb-h3" class="onb-h" tabindex="-1">{t.s3.h}</h3>
+          <p class="onb-help">{t.s3.help}</p>
+          <div class="onb-grid">
+            <label class="onb-field">
+              <span class="onb-label">{t.s3.name}</span>
+              <input name="name" autocomplete="name" aria-describedby="err-name" required />
+              <span class="onb-err" id="err-name" data-err="name" role="alert"></span>
+            </label>
+            <label class="onb-field">
+              <span class="onb-label">{t.s3.email}</span>
+              <input name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="err-email" required />
+              <span class="onb-err" id="err-email" data-err="email" role="alert"></span>
+            </label>
+            <label class="onb-field">
+              <span class="onb-label">{t.s3.company} <em>({t.optional})</em></span>
+              <input name="company" autocomplete="organization" />
+            </label>
+            <label class="onb-field">
+              <span class="onb-label">{t.s3.whatsapp} <em>({t.optional})</em></span>
+              <input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="err-whatsapp" />
+              <span class="onb-err" id="err-whatsapp" data-err="whatsapp" role="alert"></span>
+            </label>
+          </div>
+          <!-- left empty by people, filled by bots -->
+          <label class="onb-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+        </section>
+
+        <!-- 4 · review -->
+        <section class="onb-step" data-step="4" aria-labelledby="onb-h4" hidden>
+          <h3 id="onb-h4" class="onb-h" tabindex="-1">{t.s4.h}</h3>
+          <p class="onb-help">{t.s4.help}</p>
+          <dl class="onb-review">
+            {([
+              ['services', t.s4.labels.services, 1],
+              ['description', t.s4.labels.description, 2],
+              ['exists', t.s4.labels.exists, 2],
+              ['when', t.s4.labels.when, 2],
+              ['contact', t.s4.labels.contact, 3],
+            ] as const).map(([k, label, step]) => (
+              <div class="onb-row">
+                <dt>{label}</dt>
+                <dd data-review={k}></dd>
+                <button type="button" class="onb-edit" data-goto={step}>{t.s4.edit}<span class="sr-only">: {label}</span></button>
+              </div>
+            ))}
+          </dl>
+          <label class="onb-consent">
+            <input type="checkbox" name="consent" aria-describedby="err-consent onb-privacy" />
+            <span class="onb-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={icon.check} /></svg></span>
+            <span>{t.s4.consent}</span>
+          </label>
+          <p class="onb-err" id="err-consent" data-err="consent" role="alert"></p>
+          <p class="onb-privacy" id="onb-privacy">{t.s4.privacy}</p>
+        </section>
+
+        <!-- sent -->
+        <section class="onb-step onb-final" data-step="done" hidden tabindex="-1">
+          <span class="onb-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={icon.check} /></svg></span>
+          <h3 class="onb-h" data-done-h tabindex="-1">{t.done.h}</h3>
+          <p class="onb-help" data-done-p></p>
+          <p class="onb-label">{t.done.nextLabel}</p>
+          <ol class="onb-next">{t.done.next.map((s) => <li>{s}</li>)}</ol>
+          <button type="button" class="btn" data-close>{t.done.close}</button>
+        </section>
+
+        <!-- could not send: the mail app fallback keeps the lead -->
+        <section class="onb-step onb-final" data-step="fail" hidden tabindex="-1">
+          <h3 class="onb-h" tabindex="-1">{t.fail.h}</h3>
+          <p class="onb-help">{t.fail.p}</p>
+          <a class="btn" data-mailto href={`mailto:${CONTACT_EMAIL}`}>{t.fail.mail}</a>
+          <p class="onb-help onb-small">{CONTACT_EMAIL}</p>
+          <label class="onb-field onb-failtext">
+            <span class="onb-label">{t.s4.h}</span>
+            <textarea readonly rows="8" data-fail-text></textarea>
+          </label>
+        </section>
+      </div>
+
+      <footer class="onb-nav">
+        <button type="button" class="btn ghost onb-back" data-back>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon.back} /></svg>{t.nav.back}
+        </button>
+        <button type="submit" class="btn onb-next-btn">
+          <span data-next-label>{t.nav.next}</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon.next} /></svg>
+        </button>
+      </footer>
+    </div>
+  </form>
+  <script type="application/json" id="onb-i18n" set:html={JSON.stringify(runtime).replace(/</g, '\\u003c')} />
+</dialog>
+
+<script>
+  import '../scripts/onboarding';
+</script>
